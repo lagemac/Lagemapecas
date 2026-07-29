@@ -1,0 +1,434 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lagemac - Peças para Eletrodomésticos</title>
+    <!-- Tailwind CSS para o Design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        /* Oculta scrollbar mas permite scroll */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navegação -->
+    <nav class="bg-blue-950 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logotipo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="scrollToSection('home')">
+                    <i data-lucide="wrench" class="h-8 w-8 text-orange-400 mr-2"></i>
+                    <div>
+                        <span class="font-bold text-2xl tracking-wider">LAGEMAC</span>
+                        <span class="block text-[10px] text-blue-200 uppercase tracking-widest -mt-1">Peças para Eletrodomésticos</span>
+                    </div>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="scrollToSection('home')" class="hover:text-orange-400 transition-colors font-medium">Início</button>
+                    <button onclick="scrollToSection('sobre')" class="hover:text-orange-400 transition-colors font-medium">A Empresa</button>
+                    <button onclick="scrollToSection('produtos')" class="hover:text-orange-400 transition-colors font-medium">Catálogo de Peças</button>
+                    <button onclick="scrollToSection('contato')" class="bg-orange-500 text-white px-6 py-2 rounded-full font-bold hover:bg-orange-600 transition-colors shadow-sm">
+                        Orçamentos
+                    </button>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-orange-400 focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon" class="h-8 w-8"></i>
+                        <i data-lucide="x" id="close-icon" class="h-8 w-8 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-900 shadow-xl absolute w-full border-t border-blue-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="scrollToSection('home')" class="block w-full text-left px-3 py-3 text-base font-medium hover:bg-blue-800 hover:text-orange-400 rounded-md text-white">Início</button>
+                <button onclick="scrollToSection('sobre')" class="block w-full text-left px-3 py-3 text-base font-medium hover:bg-blue-800 hover:text-orange-400 rounded-md text-white">A Empresa</button>
+                <button onclick="scrollToSection('produtos')" class="block w-full text-left px-3 py-3 text-base font-medium hover:bg-blue-800 hover:text-orange-400 rounded-md text-white">Catálogo de Peças</button>
+                <button onclick="scrollToSection('contato')" class="block w-full text-left px-3 py-3 text-base font-medium text-orange-400 font-bold hover:bg-blue-800 rounded-md">Orçamentos</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secção Hero -->
+    <section id="home" class="relative bg-blue-900 text-white overflow-hidden">
+        <!-- Padrão de Fundo Abstrato -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20 lg:py-28 flex flex-col items-center text-center">
+            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                <span class="py-1 px-3 rounded-full bg-blue-800 text-blue-200 font-semibold text-xs border border-blue-700">Linha Brastemp</span>
+                <span class="py-1 px-3 rounded-full bg-blue-800 text-blue-200 font-semibold text-xs border border-blue-700">Lavadoras</span>
+                <span class="py-1 px-3 rounded-full bg-blue-800 text-blue-200 font-semibold text-xs border border-blue-700">Cafeteiras</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                Soluções Completas em<br class="hidden md:block"/>
+                <span class="text-orange-400">Peças de Reposição</span>
+            </h1>
+            <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+                Tudo o que a sua assistência técnica ou residência precisa. Amplo estoque para lavadoras, cafeteiras, geladeiras e muito mais.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('produtos')" class="bg-orange-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-orange-600 transition-colors shadow-lg flex items-center justify-center">
+                    Ver Tabela de Preços <i data-lucide="list" class="ml-2 h-5 w-5"></i>
+                </button>
+                <a href="https://wa.me/5511930120467" target="_blank" class="bg-emerald-600 text-white border border-emerald-500 px-8 py-4 rounded-lg font-bold text-lg hover:bg-emerald-700 transition-colors shadow-lg flex items-center justify-center">
+                    Falar no WhatsApp <i data-lucide="message-circle" class="ml-2 h-5 w-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de Produtos -->
+    <section id="produtos" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <div class="flex items-center justify-center md:justify-start space-x-3 mb-4">
+                        <i data-lucide="package-search" class="h-8 w-8 text-blue-600"></i>
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-950">Catálogo de Peças</h2>
+                    </div>
+                    <p class="text-lg text-slate-600 max-w-2xl">
+                        Valores atualizados para técnicos e consumidores finais. Sem fotos, apenas informações técnicas precisas.
+                    </p>
+                </div>
+                
+                <!-- Filtros visuais simulados -->
+                <div class="flex gap-2 bg-slate-200 p-1 rounded-lg">
+                    <span class="px-4 py-2 bg-white rounded-md shadow-sm text-sm font-bold text-blue-900 cursor-pointer">Todos</span>
+                    <span class="px-4 py-2 hover:bg-slate-300 rounded-md text-sm font-medium text-slate-600 cursor-pointer transition-colors">Brastemp</span>
+                    <span class="px-4 py-2 hover:bg-slate-300 rounded-md text-sm font-medium text-slate-600 cursor-pointer transition-colors">Cafeteiras</span>
+                </div>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="produtos-grid">
+                <!-- Os produtos serão injetados via JavaScript -->
+            </div>
+            
+            <div class="mt-12 bg-orange-50 border border-orange-100 rounded-xl p-8 text-center shadow-sm">
+                <i data-lucide="search" class="h-10 w-10 text-orange-400 mx-auto mb-4"></i>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">Não encontrou a peça exata?</h3>
+                <p class="text-slate-600 mb-4 max-w-xl mx-auto">
+                    Trabalhamos com mais de 5.000 itens em estoque. Envie a marca, modelo e a peça que você precisa e nossa equipe fará o orçamento na hora.
+                </p>
+                <button onclick="scrollToSection('contato')" class="text-orange-600 font-bold hover:text-orange-800 flex items-center justify-center mx-auto">
+                    Solicitar Orçamento Personalizado <i data-lucide="arrow-right" class="ml-1 h-4 w-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção Sobre -->
+    <section id="sobre" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-2/3">
+                    <h2 class="text-3xl font-bold text-blue-950 mb-6 relative inline-block">
+                        Sobre a Lagemac
+                        <span class="absolute bottom-0 left-0 w-1/2 h-1 bg-orange-500 rounded-full mt-2"></span>
+                    </h2>
+                    <p class="text-slate-600 mb-4 leading-relaxed text-lg">
+                        A <strong>COMERCIO DE PECAS LAGES LTDA</strong> (Lagemac) é a sua distribuidora de confiança no segmento de peças para eletrodomésticos, refrigeração e lavadoras.
+                    </p>
+                    <p class="text-slate-600 mb-8 leading-relaxed text-lg">
+                        Nosso compromisso é fornecer componentes essenciais com agilidade, permitindo que donas de casa e assistências técnicas resolvam problemas com equipamentos quebrados o mais rápido possível, sempre com procedência garantida.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-start">
+                            <i data-lucide="check-circle" class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <span class="font-bold text-slate-800 block mb-1">Qualidade</span>
+                                <span class="text-sm text-slate-500">Trabalhamos com originais e similares de 1ª linha.</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-start">
+                            <i data-lucide="truck" class="h-6 w-6 text-blue-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <span class="font-bold text-slate-800 block mb-1">Logística</span>
+                                <span class="text-sm text-slate-500">Preparação rápida e envio para todo o território.</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-start">
+                            <i data-lucide="users" class="h-6 w-6 text-orange-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <span class="font-bold text-slate-800 block mb-1">Atendimento</span>
+                                <span class="text-sm text-slate-500">Equipe técnica pronta para sanar suas dúvidas.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/3 w-full">
+                    <div class="bg-blue-950 p-8 rounded-2xl shadow-xl text-white relative overflow-hidden">
+                        <!-- Círculo decorativo -->
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-800 rounded-full opacity-50"></div>
+                        
+                        <h3 class="text-xl font-bold text-orange-400 mb-6 relative z-10 flex items-center">
+                            <i data-lucide="file-text" class="h-5 w-5 mr-2"></i> Dados Cadastrais
+                        </h3>
+                        <ul class="space-y-5 relative z-10">
+                            <li class="border-b border-blue-800 pb-3">
+                                <span class="block text-xs text-blue-300 uppercase tracking-wider mb-1">Razão Social</span>
+                                <span class="font-bold text-lg">COMERCIO DE PECAS LAGES LTDA</span>
+                            </li>
+                            <li class="border-b border-blue-800 pb-3">
+                                <span class="block text-xs text-blue-300 uppercase tracking-wider mb-1">Nome Fantasia</span>
+                                <span class="font-bold text-lg">LAGEMAC</span>
+                            </li>
+                            <li>
+                                <span class="block text-xs text-blue-300 uppercase tracking-wider mb-1">CNPJ</span>
+                                <span class="font-mono bg-blue-900 px-3 py-1.5 rounded-md mt-1 inline-block text-lg border border-blue-700">14.466.918/0001-35</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção Contacto -->
+    <section id="contato" class="py-20 bg-slate-200 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Informações de Contacto -->
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-950 mb-6">Pronto para comprar?</h2>
+                    <p class="text-slate-600 mb-10 text-lg">
+                        Preencha os dados ao lado com as peças que necessita. Retornaremos rapidamente com a confirmação de disponibilidade, formas de pagamento e opções de envio/retirada.
+                    </p>
+
+                    <div class="space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex items-center">
+                            <div class="bg-orange-100 p-3 rounded-full mr-4">
+                                <i data-lucide="map-pin" class="h-6 w-6 text-orange-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Localização</h4>
+                                <p class="text-slate-500 text-sm">Lages - SC, CEP 88500-000</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="bg-emerald-100 p-3 rounded-full mr-4">
+                                <i data-lucide="phone" class="h-6 w-6 text-emerald-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">WhatsApp Comercial</h4>
+                                <p class="text-slate-500 text-sm">(11) 93012-0467</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="bg-orange-100 p-3 rounded-full mr-4">
+                                <i data-lucide="mail" class="h-6 w-6 text-orange-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">E-mail Comercial</h4>
+                                <p class="text-slate-500 text-sm">lagemac18@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário -->
+                <div class="bg-blue-950 text-white p-8 md:p-10 rounded-3xl shadow-2xl relative overflow-hidden">
+                    <!-- Detalhe de design -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500 rounded-bl-full opacity-10"></div>
+                    
+                    <h3 class="text-2xl font-bold mb-6">Solicitar Peças</h3>
+                    <form class="space-y-5" onsubmit="event.preventDefault(); alert('Pedido enviado! A equipe Lagemac entrará em contato em breve.');">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-blue-200 mb-1">Nome ou Assistência</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 rounded-xl border border-blue-800 bg-blue-900/50 text-white placeholder-blue-400 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="Como devemos chamá-lo?">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-blue-200 mb-1">E-mail</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-xl border border-blue-800 bg-blue-900/50 text-white placeholder-blue-400 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="contato@email.com">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-blue-200 mb-1">WhatsApp</label>
+                                <input type="text" id="phone" class="w-full px-4 py-3 rounded-xl border border-blue-800 bg-blue-900/50 text-white placeholder-blue-400 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="(11) 93012-0467">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-blue-200 mb-1">Quais peças você precisa?</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-xl border border-blue-800 bg-blue-900/50 text-white placeholder-blue-400 focus:ring-2 focus:ring-orange-500 outline-none resize-none transition-all" placeholder="Ex: Preciso de uma bomba d'água para cafeteira Oster e um agitador Brastemp..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-orange-500 text-white font-bold text-lg py-4 rounded-xl hover:bg-orange-600 transition-colors shadow-lg mt-2">
+                            Enviar Solicitação
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i data-lucide="wrench" class="h-6 w-6 text-orange-400 mr-2"></i>
+                        <span class="font-bold text-xl text-white tracking-wider">LAGEMAC</span>
+                    </div>
+                    <p class="text-sm mb-4 leading-relaxed">
+                        Seu parceiro no conserto de eletrodomésticos. Especialistas em lavadoras, cafeteiras e linha Brastemp.
+                    </p>
+                    <p class="text-sm text-slate-300">
+                        <i data-lucide="mail" class="inline h-4 w-4 mr-1 text-orange-400"></i> lagemac18@gmail.com<br>
+                        <i data-lucide="phone" class="inline h-4 w-4 mr-1 text-emerald-400"></i> (11) 93012-0467
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="scrollToSection('home')" class="hover:text-orange-400 transition-colors">Página Inicial</button></li>
+                        <li><button onclick="scrollToSection('produtos')" class="hover:text-orange-400 transition-colors">Catálogo de Peças</button></li>
+                        <li><button onclick="scrollToSection('sobre')" class="hover:text-orange-400 transition-colors">Dados Cadastrais</button></li>
+                        <li><button onclick="scrollToSection('contato')" class="hover:text-orange-400 transition-colors">Orçamentos</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Empresa</h4>
+                    <p class="text-sm space-y-1">
+                        <span class="block">COMERCIO DE PECAS LAGES LTDA</span>
+                        <span class="block text-orange-400 font-mono mt-2">CNPJ: 14.466.918/0001-35</span>
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex justify-center items-center text-xs">
+                <p>&copy; 2024 Lagemac Peças Eletrodomésticos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript do Site -->
+    <script>
+        // Inicializar os ícones
+        lucide.createIcons();
+
+        // Controle do Menu Mobile
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Função para scroll suave e preenchimento de formulário
+        function scrollToSection(id, produtoNome = '') {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            
+            // Fecha menu mobile se estiver aberto
+            if(!menu.classList.contains('hidden')){
+                menu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+            
+            // Preenche o textarea se vier de um produto
+            if (produtoNome) {
+                const msgBox = document.getElementById('message');
+                msgBox.value = `Olá! Tenho interesse na peça: ${produtoNome}. Gostaria de confirmar a disponibilidade.`;
+                // Pequeno atraso para focar após o scroll
+                setTimeout(() => msgBox.focus(), 800);
+            }
+        }
+
+        // Banco de Dados de Produtos (Lavadoras, Cafeteiras, Brastemp)
+        const produtos = [
+            // Peças de Lavadoras
+            { id: 'LAV-001', cat: 'Lavadoras', corCat: 'bg-blue-100 text-blue-700', nome: 'Placa Potência Brastemp Ative', desc: 'Módulo de controle original W10312822 para lavadoras 11kg. Bivolt.', valor: 'R$ 350,00' },
+            { id: 'LAV-002', cat: 'Lavadoras', corCat: 'bg-blue-100 text-blue-700', nome: 'Eletrobomba de Drenagem', desc: 'Bomba de escoamento universal (Brastemp, Consul, Electrolux) 110V/220V.', valor: 'R$ 65,90' },
+            { id: 'LAV-003', cat: 'Lavadoras', corCat: 'bg-blue-100 text-blue-700', nome: 'Kit Agitador Completo', desc: 'Agitador (batedor) com filtro de fiapos para lavadoras Brastemp/Consul.', valor: 'R$ 145,00' },
+            { id: 'LAV-004', cat: 'Lavadoras', corCat: 'bg-blue-100 text-blue-700', nome: 'Válvula Dupla Entrada D\'água', desc: 'Válvula solenoide para controle de enchimento. Compatível com linha Brastemp.', valor: 'R$ 89,90' },
+            { id: 'LAV-005', cat: 'Lavadoras', corCat: 'bg-blue-100 text-blue-700', nome: 'Correia Motor Lavadora', desc: 'Correia em V original para transmissão do motor. Alta resistência.', valor: 'R$ 28,90' },
+            { id: 'LAV-006', cat: 'Lavadoras', corCat: 'bg-blue-100 text-blue-700', nome: 'Mecanismo Completo Eixo Curto', desc: 'Caixa de engrenagem completa para linha Brastemp Mondial.', valor: 'R$ 285,00' },
+            
+            // Peças de Cafeteiras
+            { id: 'CAF-001', cat: 'Cafeteiras', corCat: 'bg-amber-100 text-amber-800', nome: 'Jarra de Vidro Cafeteira', desc: 'Jarra de reposição em vidro temperado compatível com linha Oster/Mondial.', valor: 'R$ 75,00' },
+            { id: 'CAF-002', cat: 'Cafeteiras', corCat: 'bg-amber-100 text-amber-800', nome: 'Bomba D\'Água Cafeteira Expresso', desc: 'Bomba Ulka vibratória para cafeteiras expresso (Três Corações, Nespresso, Oster).', valor: 'R$ 120,00' },
+            { id: 'CAF-003', cat: 'Cafeteiras', corCat: 'bg-amber-100 text-amber-800', nome: 'Resistência Elétrica Base', desc: 'Resistência de aquecimento para manter o café quente em cafeteiras de filtro.', valor: 'R$ 45,50' },
+            { id: 'CAF-004', cat: 'Cafeteiras', corCat: 'bg-amber-100 text-amber-800', nome: 'Porta Filtro Removível', desc: 'Suporte plástico para filtro de papel/permanente (modelos específicos).', valor: 'R$ 35,00' },
+            
+            // Outros Brastemp (Refrigeração / Micro-ondas / Fogão)
+            { id: 'BRA-001', cat: 'Refrigeração', corCat: 'bg-cyan-100 text-cyan-800', nome: 'Borracha Gaxeta Geladeira', desc: 'Borracha de vedação magnética encaixe para refrigeradores Brastemp.', valor: 'R$ 125,00' },
+            { id: 'BRA-002', cat: 'Refrigeração', corCat: 'bg-cyan-100 text-cyan-800', nome: 'Motor Compressor Embraco 1/4', desc: 'Compressor Frost Free gás R134a, original linha Brastemp/Consul.', valor: 'R$ 480,00' },
+            { id: 'BRA-003', cat: 'Micro-ondas', corCat: 'bg-purple-100 text-purple-800', nome: 'Magnetron Micro-ondas Brastemp', desc: 'Válvula geradora de micro-ondas. Produto de alta durabilidade.', valor: 'R$ 185,00' },
+            { id: 'BRA-004', cat: 'Fogões', corCat: 'bg-orange-100 text-orange-800', nome: 'Usina de Ignição Fogão', desc: 'Módulo de acendimento automático para fogões Brastemp 4 e 5 bocas.', valor: 'R$ 55,00' },
+            { id: 'BRA-005', cat: 'Refrigeração', corCat: 'bg-cyan-100 text-cyan-800', nome: 'Filtro Água Side by Side', desc: 'Filtro purificador interno original para geladeiras Brastemp Side by Side.', valor: 'R$ 210,00' },
+            { id: 'BRA-006', cat: 'Refrigeração', corCat: 'bg-cyan-100 text-cyan-800', nome: 'Termostato Geladeira Brastemp', desc: 'Controle de precisão da temperatura para modelos ciclo defrost.', valor: 'R$ 78,50' }
+        ];
+
+        // Injetar produtos no HTML
+        const grid = document.getElementById('produtos-grid');
+        produtos.forEach(produto => {
+            const card = `
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 overflow-hidden flex flex-col h-full group">
+                    <div class="p-5 border-b border-slate-100 bg-slate-50 relative">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded border border-slate-300">REF: ${produto.id}</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full ${produto.corCat}">${produto.cat}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-blue-950 leading-snug group-hover:text-orange-600 transition-colors line-clamp-2" style="min-height: 2.75rem;">${produto.nome}</h3>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div class="mb-4">
+                            <p class="text-slate-500 text-sm line-clamp-3">${produto.desc}</p>
+                        </div>
+                        <div class="mt-auto">
+                            <div class="flex flex-col mb-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Preço Sugerido</span>
+                                <span class="text-2xl font-extrabold text-blue-900">${produto.valor}</span>
+                            </div>
+                            <button onclick="scrollToSection('contato', '${produto.nome}')" class="w-full bg-blue-50 text-blue-700 font-bold py-3 rounded-xl hover:bg-orange-500 hover:text-white transition-colors flex items-center justify-center border border-blue-100 hover:border-orange-500">
+                                Tenho Interesse
+                                <i data-lucide="shopping-cart" class="ml-2 h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.innerHTML += card;
+        });
+        
+        // Re-inicializar ícones nos cards gerados
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
+```
